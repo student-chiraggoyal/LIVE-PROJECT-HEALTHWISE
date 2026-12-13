@@ -66,7 +66,7 @@ export function AuthProvider({ children }) {
         throw error
       }
       
-      toast.success('Registration successful! Please check your email for verification.')
+      toast.success('Registration successful! Welcome to HealthWise.')
       return { success: true, data }
     } catch (error) {
       toast.error(error.message || 'Failed to register')

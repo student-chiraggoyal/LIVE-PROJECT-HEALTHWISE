@@ -1,5 +1,7 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import Header from "../components/Header"; // Keep using the Quiz page header
+import Footer from "../components/Footer";
+
 
 const diabeticRecommendations = [
   "Monitor your blood sugar levels daily.",
@@ -52,8 +54,10 @@ const Recommendation = () => {
       <Header />
 
       {/* Main content */}
-      <main className="flex-grow">
-        <div className="max-w-3xl mx-auto mt-10 p-6 bg-orange-50 shadow rounded-lg">
+      {/* <main className="flex-grow">
+        <div className="max-w-3xl mx-auto mt-10 p-6 bg-orange-50 shadow rounded-lg"> */}
+      <main className="flex-grow px-4">
+        <div className="max-w-3xl mx-auto my-10 p-8 bg-orange-50 shadow-md rounded-xl">
           <h1 className="text-3xl font-bold mb-4 bg-gradient-to-r from-blue-700 via-rose-600 to-purple-800 text-transparent bg-clip-text text-center">
             Health Recommendations
           </h1>
@@ -76,11 +80,7 @@ const Recommendation = () => {
         </div>
       </main>
 
-      <footer className="mt-12 border-t border-gray-300 py-4 bg-[#003366]">
-        <div className="max-w-7xl mx-auto px-4 text-center text-sm text-white">
-          HealthWise © 2025 - ML-Powered Diabetes Prediction
-        </div>
-      </footer>
+      <Footer showAssessmentButton={false} />
     </div>
   );
 };

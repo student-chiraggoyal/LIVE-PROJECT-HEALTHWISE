@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { predictionService } from '../services/supabaseClient'
 import Header from "../components/Header"
+import Footer from "../components/Footer";
 import { Bar } from 'react-chartjs-2'
 import {
   Chart as ChartJS,
@@ -106,9 +107,11 @@ const History = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-100 to-blue-100">
+    // <div className="min-h-screen bg-gradient-to-br from-orange-100 to-blue-100">
+    <div className="min-h-screen flex flex-col bg-gradient-to-br from-orange-100 to-blue-100">
       <Header />
-      <div className="max-w-4xl mx-auto py-8 px-4">
+      {/* <div className="max-w-4xl mx-auto py-8 px-4"> */}
+      <div className="max-w-4xl w-full mx-auto py-8 px-4 flex-grow">
         <div className="mb-8">
           <h1 className="text-2xl font-bold text-orange-800 text-center">Your Prediction History</h1>
           <p className="mt-2 text-gray-600 text-center">
@@ -125,7 +128,7 @@ const History = () => {
             </div>
             <h2 className="text-xl font-medium text-gray-700">No predictions yet</h2>
             <p className="mt-2 text-gray-500">
-              You haven't made any diabetes risk assessments yet. Go to the Dashboard to make your first prediction.
+              You haven't made any diabetes risk assessments yet. Go to the Home and start the assessment to make your first prediction.
             </p>
           </div>
         ) : (
@@ -185,6 +188,7 @@ const History = () => {
           </>
         )}
       </div>
+      <Footer showAssessmentButton={false} />
     </div>
   )
 }

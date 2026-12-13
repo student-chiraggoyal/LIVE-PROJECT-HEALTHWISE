@@ -37,12 +37,29 @@ const HomePage = () => {
               Forecast your risk of diabetes with a simple lifestyle quiz. Get
               personalized, AI-powered insights and health advice.
             </p>
-            <button
+            {/* <button
               onClick={handleButtonClick}
               className="bg-red-400 hover:bg-red-500 text-white px-6 py-3 rounded-md text-base md:text-lg"
             >
               Start Assessment
-            </button>
+            </button> */}
+            <div className="flex flex-wrap justify-center md:justify-start gap-4">
+              <button
+                onClick={handleButtonClick}
+                className="bg-red-400 hover:bg-red-500 text-white px-6 py-3 rounded-md text-base md:text-lg transition"
+              >
+                Start Assessment
+              </button>
+
+              {user && (
+                <button
+                  onClick={() => navigate("/dashboard")}
+                  className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-md text-base md:text-lg transition"
+                >
+                  Go to Dashboard
+                </button>
+              )}
+            </div>
           </div>
 
           {/* Image */}
@@ -87,7 +104,7 @@ const HomePage = () => {
               },
               {
                 title: "Privacy First",
-                desc: "We do not store or share your answers. Your privacy is our priority.",
+                desc: "Your health data is encrypted and privately stored only for your personal dashboard and history.",
               },
               {
                 title: "Scientifically Backed",
@@ -192,7 +209,7 @@ const HomePage = () => {
               },
               {
                 q: "Do I need to create an account?",
-                a: "No signup is required. It's anonymous.",
+                a: "Creating a free account lets you securely save and track your assessment history.",
               },
               {
                 q: "Can I use this on mobile?",
@@ -204,7 +221,7 @@ const HomePage = () => {
               },
               {
                 q: "Is my data stored or shared?",
-                a: "No, your inputs remain private and are not saved.",
+                a: "Your assessment history is securely encrypted and saved only in your private account—never shared with third parties.",
               },
             ].map(({ q, a }) => (
               <div
